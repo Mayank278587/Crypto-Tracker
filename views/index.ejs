@@ -1,0 +1,129 @@
+<%- include("partials/header.ejs") %>
+
+  <div class="container">
+
+    <!-- ── NAV ── -->
+    <nav>
+      <div class="logo">Crypto<span>Track</span></div>
+      <div class="nav-tag">● Live</div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <p class="hero-eyebrow">// Real-time market data</p>
+      <h1>Track <span class="highlight">Crypto Prices</span><br />In Real Time</h1>
+      <p>
+        A beginner-friendly dashboard to explore live cryptocurrency prices,
+        market caps, and trends — all in one clean place.
+      </p>
+      <a href="#prices" class="hero-cta">
+        → View Prices
+      </a>
+    </section>
+
+    <!-- ── STATS BAR ── -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-label">Coins Tracked</div>
+        <div class="stat-value"><%= stats.coinsTracked %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Market Cap</div>
+        <div class="stat-value"><%= stats.marketCap %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">24h Volume</div>
+        <div class="stat-value"><%= stats.volume24h %></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Last Updated</div>
+        <div class="stat-value"><%= stats.lastUpdated %></div>
+      </div>
+    </div>
+
+    <!-- ── CRYPTO TABLE ── -->
+    <section id="prices">
+      <div class="section-label">
+        <span>// Crypto Prices</span>
+      </div>
+
+      <div class="table-wrap">
+
+        <!-- Table Header -->
+        <div class="table-header">
+          <span>Coin</span>
+          <span>Price (USD)</span>
+          <span>24h Change</span>
+          <span>Market Cap</span>
+        </div>
+
+        <% if (error) { %>
+          <div class="error-message">
+            <span class="error-icon">⚠</span>
+            <p><%= error %></p>
+          </div>
+        <% } else if (cryptos.length === 0) { %>
+          <div class="error-message">
+            <span class="error-icon">📭</span>
+            <p>No data available right now.</p>
+          </div>
+        <% } else { %>
+          <% cryptos.forEach((coin, index) => { %>
+            <div class="crypto-row">
+              <div class="coin-info">
+                <span class="coin-rank">#<%= index + 1 %></span>
+                <img class="coin-img" src="<%= coin.image %>" alt="<%= coin.name %>" />
+                <div>
+                  <div class="coin-name"><%= coin.name %></div>
+                  <div class="coin-symbol"><%= coin.symbol.toUpperCase() %></div>
+                </div>
+              </div>
+              <div class="col-right">
+                $<%= coin.current_price != null ? coin.current_price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—" %>
+              </div>
+              <div class="col-right">
+                <% const change = coin.price_change_percentage_24h; %>
+                <span class="change-badge <%= change >= 0 ? 'up' : 'down' %>">
+                  <%= change >= 0 ? '▲' : '▼' %> <%= change != null ? Math.abs(change).toFixed(2) : '0.00' %>%
+                </span>
+              </div>
+              <div class="col-right">
+                $<%= coin.market_cap != null ? (coin.market_cap >= 1e12 ? (coin.market_cap / 1e12).toFixed(2) + 'T' : coin.market_cap >= 1e9 ? (coin.market_cap / 1e9).toFixed(2) + 'B' : (coin.market_cap / 1e6).toFixed(2) + 'M') : '—' %>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+
+      </div><!-- /.table-wrap -->
+
+    </section>
+
+    <!-- ── INFO CARDS ── -->
+    <div class="section-label">
+      <span>// Why CryptoTrack</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Real-Time Data</h3>
+        <p>Prices refresh automatically so you always see the latest market movement.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>Easy to Read</h3>
+        <p>Clean layout built for beginners — no noise, just the numbers that matter.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Top Coins</h3>
+        <p>Track Bitcoin, Ethereum, Solana, BNB, and more popular cryptocurrencies.</p>
+      </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <%- include("partials/footer.ejs") %>
+
+  </div><!-- /.container -->
+
+</body>
+</html>
